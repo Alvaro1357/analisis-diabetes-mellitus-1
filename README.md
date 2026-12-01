@@ -46,8 +46,4 @@ Los scripts instalan `tidyverse` si no está disponible.
 - El nivel de control se asocia con el tratamiento (p < 0.001), no con el sexo.
 - Edad y años con diabetes se correlacionan (r = 0.51); la HbA1c no se correlaciona con ellas.
 
-## Limitaciones y privacidad
-No se conoce la fuente, el diseño de muestreo ni si los registros son reales o simulados (confirmar con el docente). El análisis es exploratorio y no demuestra causalidad ni eficacia terapéutica. El nivel de control glucémico parece derivado de la HbA1c, por lo que no se prueba esa asociación. Aunque no hay identificadores directos, no publicar datos de salud reales sin autorización.
 
-## Estado del proyecto
-En desarrollo.
