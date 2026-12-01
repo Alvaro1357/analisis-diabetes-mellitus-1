@@ -25,4 +25,4 @@ La categoría más frecuente es Control_aceptable. Los rangos de HbA1c de cada c
 
 La HbA1c se aparta de la normalidad en la mayoría de los grupos, por lo que se priorizó la prueba no paramétrica. Las diferencias entre tratamientos son descriptivas y no prueban eficacia (los grupos pueden diferir en gravedad).
 
-Tablas completas en `resultados/tablas/`. Se requiere conocer la procedencia, el diseño de muestreo, las unidades y el diccionario de datos para ampliar la interpretación.
+
