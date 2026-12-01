@@ -1,4 +1,4 @@
-# Metodología y limitaciones
+# Metodología 
 
 ## Metodología
 Análisis exploratorio descriptivo e inferencial en R, siguiendo los pasos del proyecto:
