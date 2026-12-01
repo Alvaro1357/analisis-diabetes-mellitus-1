@@ -14,5 +14,4 @@ Describir y explorar estadísticamente la base `s08_diabetes_mellitus.csv` de fo
 4. Evaluar la asociación del nivel de control con tratamiento y sexo.
 5. Estimar correlaciones entre edad, años con diabetes y HbA1c.
 
-## Alcance
-Ejercicio académico exploratorio. No pretende evaluar eficacia terapéutica ni emitir recomendaciones clínicas.
+
