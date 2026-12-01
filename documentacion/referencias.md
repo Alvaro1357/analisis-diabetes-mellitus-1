@@ -6,4 +6,4 @@
 - Wickham H, et al. Welcome to the tidyverse. Journal of Open Source Software. 2019;4(43):1686.
 - Xie Y, Dervieux C, Riederer E. *R Markdown Cookbook*. Chapman & Hall/CRC; 2020.
 
-> Completar con las referencias que indique el docente sobre la base de datos y los criterios de control glucémico.
+
