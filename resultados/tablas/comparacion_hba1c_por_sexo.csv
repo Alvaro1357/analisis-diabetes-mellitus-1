@@ -1,0 +1,3 @@
+prueba,estadistico,gl,p_valor,diferencia_medias_F_menos_M,ic95_inf,ic95_sup
+t de Welch,-0.897,193.5,0.3711,-0.234,-0.747,0.28
+Wilcoxon-Mann-Whitney,4543.5,,0.2904,,,

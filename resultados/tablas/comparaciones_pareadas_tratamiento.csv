@@ -1,0 +1,7 @@
+grupo_1,grupo_2,p_ajustada_holm
+Insulina,Combinado,0.3952
+Metformina,Combinado,0.001599
+Otros_orales,Combinado,0.3952
+Metformina,Insulina,1.664e-8
+Otros_orales,Insulina,0.02912
+Otros_orales,Metformina,0.8564

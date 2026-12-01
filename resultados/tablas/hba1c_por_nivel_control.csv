@@ -1,0 +1,5 @@
+Nivel_control_glucemico,n,media,mediana,minimo,maximo
+Control_optimo,38,6.42,6.45,5.9,6.9
+Control_aceptable,62,7.41,7.4,7,7.9
+Control_deficiente,56,8.74,8.7,8,9.4
+Control_muy_deficiente,44,11.36,11.35,9.6,13

@@ -1,0 +1,7 @@
+variable_1,variable_2,metodo,coeficiente,ic95_inf,ic95_sup,p_valor
+Edad,HbA1c,Pearson,-0.081,-0.217,0.059,0.2566
+Edad,HbA1c,Spearman,-0.064,,,0.3657
+Anios_diabetes,HbA1c,Pearson,0.029,-0.111,0.167,0.6886
+Anios_diabetes,HbA1c,Spearman,0.024,,,0.7405
+Edad,Anios_diabetes,Pearson,0.508,0.397,0.604,1.6e-14
+Edad,Anios_diabetes,Spearman,0.495,,,9.393e-14

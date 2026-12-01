@@ -1,0 +1,4 @@
+variable,Edad,HbA1c,Anios_diabetes
+Edad,1,-0.081,0.508
+HbA1c,-0.081,1,0.029
+Anios_diabetes,0.508,0.029,1

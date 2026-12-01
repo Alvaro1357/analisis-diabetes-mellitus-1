@@ -1,0 +1,149 @@
+---
+title: "Análisis descriptivo e inferencial de diabetes mellitus"
+subtitle: "Sistematización de Métodos Estadísticos"
+author: "SELLERICO ZAPANA CAMILO ALVARO
+MENDOZA ESPINOZA BRYAN"
+date: "`r format(Sys.Date(), '%d/%m/%Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+editor_options: 
+  markdown: 
+    wrap: 72
+---
+
+```{r setup, include=FALSE}
+# El documento vive en documentacion/, pero el proyecto se ejecuta desde la raíz.
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+library(tidyverse)
+library(knitr)
+```
+
+# Introducción
+
+Este documento integra texto, código y resultados del análisis de la
+base `s08_diabetes_mellitus.csv` (200 registros, 6 variables). Es
+**exploratorio**: no permite concluir causalidad ni eficacia de
+tratamientos. Ver `documentacion/metodologia_y_limitaciones.md`.
+
+# Ejecución de los scripts
+
+Los scripts generan todas las tablas y gráficos del proyecto.
+
+```{r scripts, results="hide"}
+source("scripts/01_analisis_descriptivo.R")
+source("scripts/02_analisis_inferencial.R")
+```
+
+# Calidad de los datos
+
+```{r calidad}
+read_csv("resultados/tablas/resumen_general.csv", show_col_types = FALSE) |> kable()
+```
+
+No hay datos faltantes. Hay `r sum(duplicated(datos))` fila duplicada
+(registro idéntico en las 6 variables); con pocas variables y rangos
+acotados puede ocurrir por azar, y se conservó.
+
+# Análisis descriptivo
+
+```{r descriptivo}
+read_csv("resultados/tablas/estadisticos_descriptivos.csv", show_col_types = FALSE) |> kable()
+```
+
+La HbA1c media es **`r round(mean(datos$HbA1c), 2)`** (DE
+`r round(sd(datos$HbA1c), 2)`), con rango de `r min(datos$HbA1c)` a
+`r max(datos$HbA1c)` (confirmar unidad).
+
+```{r frecuencias}
+read_csv("resultados/tablas/frecuencias_sexo.csv", show_col_types = FALSE) |> kable()
+read_csv("resultados/tablas/frecuencias_tratamiento.csv", show_col_types = FALSE) |> kable()
+read_csv("resultados/tablas/frecuencias_nivel_control_glucemico.csv", show_col_types = FALSE) |> kable()
+```
+
+```{r graf-desc, out.width="70%"}
+include_graphics("graficos/distribucion_hba1c.png")
+include_graphics("graficos/frecuencia_nivel_control.png")
+```
+
+## HbA1c y nivel de control
+
+```{r hba-nivel}
+read_csv("resultados/tablas/hba1c_por_nivel_control.csv", show_col_types = FALSE) |> kable()
+```
+
+Los rangos de HbA1c **no se solapan** entre categorías (≈ \< 7; 7–7.9;
+8–9.4; ≥ 9.6), lo que indica que el nivel de control se construyó a
+partir de la HbA1c. Por eso la diferencia de HbA1c entre niveles es
+esperable por construcción y **no se somete a prueba de hipótesis**.
+
+# Análisis inferencial
+
+## Normalidad
+
+```{r normalidad}
+read_csv("resultados/tablas/normalidad_shapiro_hba1c.csv", show_col_types = FALSE) |> kable()
+```
+
+La HbA1c se aparta de la normalidad en la mayoría de los grupos, por lo
+que se prioriza la prueba no paramétrica (Kruskal-Wallis); el ANOVA se
+reporta como análisis de sensibilidad.
+
+## HbA1c según tratamiento
+
+```{r trat}
+read_csv("resultados/tablas/hba1c_por_tratamiento.csv", show_col_types = FALSE) |> kable()
+read_csv("resultados/tablas/comparacion_hba1c_por_tratamiento.csv", show_col_types = FALSE) |> kable()
+read_csv("resultados/tablas/comparaciones_pareadas_tratamiento.csv", show_col_types = FALSE) |> kable()
+include_graphics("graficos/hba1c_por_tratamiento.png")
+```
+
+Existen diferencias significativas de HbA1c entre grupos de tratamiento.
+Las comparaciones pareadas (Holm) muestran que Metformina tiene HbA1c
+menor que Combinado e Insulina. **Esto no demuestra que la metformina
+sea más eficaz**: es probable que los pacientes más graves reciban
+insulina o tratamiento combinado (confusión por indicación).
+
+## HbA1c según sexo
+
+```{r sexo}
+read_csv("resultados/tablas/comparacion_hba1c_por_sexo.csv", show_col_types = FALSE) |> kable()
+```
+
+No hay evidencia de diferencia de HbA1c entre mujeres y varones.
+
+## Asociación con el nivel de control
+
+```{r chi}
+read_csv("resultados/tablas/pruebas_chi_cuadrado.csv", show_col_types = FALSE) |> kable()
+```
+
+El tratamiento se asocia con el nivel de control (V de Cramér moderada);
+el sexo no. En la prueba de tratamiento 4 de 16 celdas tienen frecuencia
+esperada \< 5, por eso se añadió el p-valor de Monte Carlo, que confirma
+la conclusión.
+
+## Correlaciones
+
+```{r cor}
+read_csv("resultados/tablas/correlaciones_pruebas.csv", show_col_types = FALSE) |> kable()
+include_graphics("graficos/hba1c_anios_tratamiento.png")
+```
+
+Solo Edad y Años con diabetes muestran correlación relevante (≈ 0.5),
+esperable porque quien es mayor tiende a llevar más años con la
+enfermedad. La HbA1c no se correlaciona con la edad ni con los años de
+enfermedad.
+
+# Conclusiones
+
+Ver `documentacion/conclusiones.md`.
+
+# Información de la sesión
+
+```{r sesion}
+sessionInfo()
+```
