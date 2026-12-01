@@ -15,10 +15,4 @@ Análisis exploratorio descriptivo e inferencial en R, siguiendo los pasos del p
 5. **Visualización:** barras, histograma, diagramas de caja y dispersión (carpeta `graficos/`).
 6. **Interpretación y conclusiones:** ver `conclusiones.md`.
 
-## Limitaciones
-- Se desconocen la población, el muestreo, el periodo de observación y si los datos son reales o simulados.
-- El nivel de control parece derivado de la HbA1c; por eso no se prueba la diferencia de HbA1c entre niveles (sería circular).
-- Los grupos de tratamiento no se asignaron al azar: la diferencia de HbA1c entre ellos puede deberse a la gravedad de la enfermedad (confusión por indicación) y no prueba cuál tratamiento es más eficaz.
-- El grupo Otros_orales es pequeño (n = 16).
-- Se realizaron varias pruebas sin corrección global de significancia; los resultados son exploratorios.
-- No hacer inferencias causales ni recomendaciones clínicas.
+
